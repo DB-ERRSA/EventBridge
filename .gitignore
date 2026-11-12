@@ -1,0 +1,15 @@
+.gradle/
+**/build/
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+target/
+.vscode/
+.DS_Store
+*.log
+*.args
+.ai/
+# The ZIP contained a nested VCS folder that is not part of the project.
+eventbridge/

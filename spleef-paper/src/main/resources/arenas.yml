@@ -1,0 +1,40 @@
+arenas:
+  spleef:
+    displayName: Test Arena
+    world: Spleef
+    minPlayers: 2
+    maxPlayers: 16
+    deathY: -59
+
+    lobby:
+      x: 30.5
+      y: 0
+      z: -29.5
+      yaw: 0
+      pitch: 0
+
+    spawns:
+      s1:
+        x: -9
+        y: -39
+        z: 1
+        yaw: 90
+        pitch: 0
+      s2:
+        x: -17
+        y: -39
+        z: 9
+        yaw: 180
+        pitch: 0
+      s3:
+        x: -25
+        y: -39
+        z: 1
+        yaw: -90
+        pitch: 0
+      s4:
+        x: -17
+        y: -39
+        z: -7
+        yaw: 0
+        pitch: 0

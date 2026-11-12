@@ -1,0 +1,22 @@
+# EventBridge main Paper config
+# UI appearance settings are in ui.yml
+
+version: 2
+
+# Legacy/default join placement for dedicated event backends.
+# Leave disabled when you want /servers destinations to control world travel.
+event-server:
+  enabled: false
+  force-world: campus_build
+  spawn:
+    x: 0.5
+    y: 80.0
+    z: 0.5
+    yaw: 0
+    pitch: 0
+
+# Navigation and world definitions are centrally owned by Velocity config.yml.
+# Keep backend-only settings here.
+
+kick:
+  hub-server: "survival"

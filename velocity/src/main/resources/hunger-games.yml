@@ -1,0 +1,8 @@
+servers:
+  events:
+    arenas:
+      test_arena:
+        displayName: Test Arena
+        enabled: true
+        minPlayers: 2
+        maxPlayers: 24

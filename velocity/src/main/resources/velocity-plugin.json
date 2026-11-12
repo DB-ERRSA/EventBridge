@@ -1,0 +1,8 @@
+{
+  "id": "eventbridge",
+  "name": "EventBridge",
+  "version": "0.2.0-SNAPSHOT",
+  "description": "Event runner + server bridge",
+  "authors": ["Stephen Baird II"],
+  "main": "com.eventbridge.velocity.EventBridgeVelocity"
+}

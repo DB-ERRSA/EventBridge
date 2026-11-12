@@ -1,0 +1,196 @@
+tiers:
+
+  standard:
+    rollsMin: 3
+    rollsMax: 6
+    items:
+      - material: WOODEN_SWORD
+        amountMin: 1
+        amountMax: 1
+        weight: 10
+
+      - material: STONE_AXE
+        amountMin: 1
+        amountMax: 1
+        weight: 6
+
+      - material: BOW
+        amountMin: 1
+        amountMax: 1
+        weight: 4
+
+      - material: ARROW
+        amountMin: 8
+        amountMax: 16
+        weight: 8
+
+      - material: COOKED_BEEF
+        amountMin: 2
+        amountMax: 5
+        weight: 10
+
+      - material: GOLDEN_APPLE
+        amountMin: 1
+        amountMax: 1
+        weight: 1
+
+  high_loot:
+    rollsMin: 5
+    rollsMax: 9
+    items:
+      - material: IRON_SWORD
+        amountMin: 1
+        amountMax: 1
+        weight: 10
+
+      - material: DIAMOND_SWORD
+        amountMin: 1
+        amountMax: 1
+        weight: 2
+
+      - material: CROSSBOW
+        amountMin: 1
+        amountMax: 1
+        weight: 5
+
+      - material: ARROW
+        amountMin: 16
+        amountMax: 32
+        weight: 10
+
+      - material: GOLDEN_APPLE
+        amountMin: 1
+        amountMax: 2
+        weight: 6
+
+      - material: ENCHANTED_GOLDEN_APPLE
+        amountMin: 1
+        amountMax: 1
+        weight: 1
+
+      - material: COOKED_BEEF
+        amountMin: 5
+        amountMax: 10
+        weight: 10
+
+      - material: IRON_CHESTPLATE
+        amountMin: 1
+        amountMax: 1
+        weight: 5
+
+      - material: DIAMOND_HELMET
+        amountMin: 1
+        amountMax: 1
+        weight: 2
+
+  bow_duel:
+    rollsMin: 4
+    rollsMax: 7
+    items:
+      - material: BOW
+        amountMin: 1
+        amountMax: 1
+        weight: 15
+
+      - material: CROSSBOW
+        amountMin: 1
+        amountMax: 1
+        weight: 5
+
+      - material: ARROW
+        amountMin: 16
+        amountMax: 48
+        weight: 20
+
+      - material: LEATHER_CHESTPLATE
+        amountMin: 1
+        amountMax: 1
+        weight: 8
+
+      - material: COOKED_CHICKEN
+        amountMin: 2
+        amountMax: 6
+        weight: 8
+
+      - material: GOLDEN_APPLE
+        amountMin: 1
+        amountMax: 1
+        weight: 2
+
+  op:
+    rollsMin: 6
+    rollsMax: 10
+    items:
+      - material: DIAMOND_SWORD
+        amountMin: 1
+        amountMax: 1
+        weight: 10
+
+      - material: NETHERITE_SWORD
+        amountMin: 1
+        amountMax: 1
+        weight: 3
+
+      - material: ENCHANTED_GOLDEN_APPLE
+        amountMin: 1
+        amountMax: 2
+        weight: 5
+
+      - material: DIAMOND_CHESTPLATE
+        amountMin: 1
+        amountMax: 1
+        weight: 8
+
+      - material: TOTEM_OF_UNDYING
+        amountMin: 1
+        amountMax: 1
+        weight: 2
+
+      - material: ENDER_PEARL
+        amountMin: 2
+        amountMax: 6
+        weight: 8
+
+      - material: COOKED_BEEF
+        amountMin: 8
+        amountMax: 16
+        weight: 10
+
+  survivalist:
+    rollsMin: 2
+    rollsMax: 5
+    items:
+      - material: STONE_SWORD
+        amountMin: 1
+        amountMax: 1
+        weight: 8
+
+      - material: BREAD
+        amountMin: 1
+        amountMax: 4
+        weight: 10
+
+      - material: LEATHER_HELMET
+        amountMin: 1
+        amountMax: 1
+        weight: 8
+
+      - material: FISHING_ROD
+        amountMin: 1
+        amountMax: 1
+        weight: 5
+
+      - material: COBWEB
+        amountMin: 1
+        amountMax: 3
+        weight: 4
+
+      - material: FLINT_AND_STEEL
+        amountMin: 1
+        amountMax: 1
+        weight: 3
+
+      - material: COOKED_SALMON
+        amountMin: 2
+        amountMax: 5
+        weight: 8

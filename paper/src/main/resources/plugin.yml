@@ -1,0 +1,48 @@
+name: EventBridge
+version: 0.2.0-SNAPSHOT
+main: com.eventbridge.paper.EventBridgePaper
+api-version: "1.21"
+author: Stephen Baird II
+
+commands:
+  servers:
+    description: Open the EventBridge server menu
+    usage: /servers
+  ebadmin:
+    description: Request admin panel data from Velocity
+  ebopen:
+      description: Open a server by admin policy
+      usage: /ebopen <server>
+  ebclose:
+      description: Close a server by admin policy
+      usage: /ebclose <server>
+  ebschedclose:
+    description: Schedule closing a server
+    usage: /ebschedclose <server> <seconds>
+  ebschedopen:
+    description: Schedule opening a server
+    usage: /ebschedopen <server> <seconds>
+  ebschedlist:
+      description: Request the schedule snapshot from Velocity
+  ebwhitelist:
+    description: Manage EventBridge whitelist
+    usage: /ebwhitelist <add|remove|list> <server> [player]
+    permission: eventbridge.admin
+  eventsignup:
+    description: Sign up for an event.
+    usage: /eventsignup <eventId|next>
+  mailbox:
+    description: Open your EventBridge newsletter mailbox
+    usage: /mailbox
+  newsletter:
+    description: Send a held book as a server-wide newsletter
+    usage: /newsletter send [title]
+    permission: eventbridge.newsletter.admin
+
+permissions:
+  eventbridge.use:
+    default: true
+  eventbridge.admin:
+    default: op
+  eventbridge.newsletter.admin:
+    default: op

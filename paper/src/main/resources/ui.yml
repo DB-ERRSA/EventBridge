@@ -1,0 +1,17 @@
+triggers:
+  command: true
+  compassItem: true
+  npcClick: true
+
+titles:
+  player: "Server Navigator"
+
+refreshSeconds: 15
+
+theme:
+  filler: BLACK_STAINED_GLASS_PANE
+  serverItemOnline: ENDER_PEARL
+  serverItemOffline: BARRIER
+  openIndicator: LIME_DYE
+  closedIndicator: RED_DYE
+  countsEnabled: true

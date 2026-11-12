@@ -1,0 +1,7 @@
+servers:
+  events:
+    arenas:
+      test:
+        displayName: Test Arena
+        enabled: true
+

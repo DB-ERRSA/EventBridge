@@ -1,0 +1,40 @@
+# Merge these keys into plugins/eventbridge/config.yml on Velocity.
+navigation:
+  servers:
+    events:
+      destinations:
+        lobby:
+          display-name: "Event Lobby"
+          world: campus_build
+          icon: NETHER_STAR
+          open: true
+          visibility: PUBLIC
+          lore:
+            - "&7Main event hub"
+        hunger_games:
+          display-name: "Hunger Games"
+          world: world
+          icon: IRON_SWORD
+          open: false
+          visibility: PUBLIC
+          lore:
+            - "&7Hunger Games arena"
+        spleef:
+          display-name: "Spleef"
+          world: Spleef
+          icon: DIAMOND_SHOVEL
+          open: false
+          visibility: PUBLIC
+          lore:
+            - "&7Spleef arena"
+
+protections:
+  servers:
+    survival:
+      always-open: true
+      always-public: true
+  worlds:
+    # events:
+    #   lobby:
+    #     always-open: true
+    #     always-public: true

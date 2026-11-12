@@ -1,0 +1,63 @@
+arenas:
+  test_arena:
+    displayName: Test Arena
+    world: world
+    minPlayers: 2
+    maxPlayers: 24
+
+    lobby:
+      x: -150.0
+      y: 70.0
+      z: 50.0
+      yaw: 0.0
+      pitch: 0.0
+
+    spectator:
+      x: -150.0
+      y: 120.0
+      z: 50.0
+      yaw: 0.0
+      pitch: 90.0
+
+    deathmatch:
+      x: 0.5
+      y: 100.0
+      z: 0.5
+      yaw: 0.0
+      pitch: 0.0
+
+    spawns:
+      s1:
+        x: -180.0
+        y: 70.0
+        z: 80.0
+        yaw: 180.0
+        pitch: 0.0
+      s2:
+        x: -140.0
+        y: 69.0
+        z: 80.0
+        yaw: 0.0
+        pitch: 0.0
+      s3:
+        x: -135.0
+        y: 71.0
+        z: 15.0
+        yaw: -90.0
+        pitch: 0.0
+      s4:
+        x: -170.0
+        y: 71.0
+        z: 30.0
+        yaw: 90.0
+        pitch: 0.0
+
+    bounds:
+      pos1:
+        x: -220
+        y: 40
+        z: -20
+      pos2:
+        x: -100
+        y: 120
+        z: 120
