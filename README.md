@@ -18,11 +18,12 @@ EventBridge coordinates event servers across a Velocity proxy and Paper backends
 - Java 21
 - Paper API 1.21.4
 - Velocity API 3.3.0-SNAPSHOT
-- This source currently reports `0.2.0-SNAPSHOT` for the core modules and `1.0.0` for game modules. These numbers have not yet been standardized.
+- All modules and the binary API share a single version; release tags override the development default `0.2.0-SNAPSHOT`. API contract generation (currently v1) is separate from the release version.
 
 ## Downloads
 
 - [GitHub Releases](../../releases)
+- [Developer kit](https://github.com/DB-ERRSA/EventBridge-Addons) (separate repository; approved developers only)
 - [Builds and release process](docs/BUILDS.md)
 
 ## Documentation
@@ -36,6 +37,6 @@ EventBridge coordinates event servers across a Velocity proxy and Paper backends
 
 ## Build
 
-From the project root: `./gradlew :paper:jar :velocity:jar :hungergames-paper:jar :spleef-paper:jar` (on Windows: `gradlew.bat`). Outputs are under each module's `build/libs/`.
+From the project root: `./gradlew clean build` (on Windows: `gradlew.bat`). Outputs are under each module's `build/libs/`.
 
 See [Release review](RELEASE-REVIEW.md) before calling a build production-ready.

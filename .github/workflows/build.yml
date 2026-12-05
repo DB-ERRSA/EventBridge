@@ -16,26 +16,31 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
-      - name: Build all deployable modules
-        run: bash ./gradlew --no-daemon :paper:jar :velocity:jar :hungergames-paper:jar :spleef-paper:jar
-      - name: Collect deployable JARs
-        shell: bash
+      - name: Read development version
         run: |
-          set -euo pipefail
-          mkdir -p dist
+          version=$(sed -n 's/^eventbridgeVersion=//p' gradle.properties)
+          test -n "$version"
+          echo "BUILD_VERSION=$version" >> "$GITHUB_ENV"
+      - name: Build and test all modules
+        run: bash ./gradlew --no-daemon clean build
+      - name: Validate packaged implementation and API
+        run: python3 scripts/verify-jars.py "$BUILD_VERSION"
+      - name: Collect deployable JARs
+        run: |
+          mkdir -p dist/runtime dist/api
           for module in paper velocity hungergames-paper spleef-paper; do
-            files=("$module"/build/libs/*.jar)
-            if [[ ${#files[@]} -eq 0 || ! -f ${files[0]} ]]; then
-              echo "No JAR found for $module" >&2; exit 1
-            fi
-            for f in "${files[@]}"; do
-              [[ "$f" == *-sources.jar || "$f" == *-javadoc.jar ]] && continue
-              cp "$f" dist/
-            done
+            case "$module" in paper|velocity) base="eventbridge-$module" ;; *) base="$module" ;; esac
+            cp "$module"/build/libs/"$base"-"$BUILD_VERSION".jar dist/runtime/
           done
-          (cd dist && sha256sum *.jar > SHA256SUMS.txt)
+          cp api/build/libs/eventbridge-api-"$BUILD_VERSION".jar dist/api/
+          (cd dist/runtime && sha256sum *.jar > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:
           name: eventbridge-development-jars
-          path: dist/
+          path: dist/runtime/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eventbridge-development-api
+          path: dist/api/
           if-no-files-found: error

@@ -1,4 +1,4 @@
 name: HungerGamesPaper
 main: com.eventbridge.hg.HungerGamesPaper
-version: 1.0.0
+version: "${pluginVersion}"
 api-version: '1.21'

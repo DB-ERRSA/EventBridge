@@ -3,7 +3,6 @@ plugins {
 }
 
 group = "com.eventbridge"
-version = "1.0.0"
 
 repositories {
     mavenCentral()
@@ -34,4 +33,12 @@ tasks.jar {
             .files
             .map { zipTree(it) }
     })
+}
+
+// Keep the packaged descriptor aligned with the release version.
+tasks.processResources {
+    inputs.property("pluginVersion", project.version.toString())
+    filesMatching("plugin.yml") {
+        expand("pluginVersion" to project.version.toString())
+    }
 }
