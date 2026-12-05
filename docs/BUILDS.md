@@ -1,25 +1,131 @@
-# Builds and releases
+# Builds and Releases
 
-## Continuous integration
+## Continuous Integration
 
-Pushes to `main`, pull requests and manual runs build and test all modules with Java 21. CI checks actual plugin entrypoint classes, the API v1 class set, and packaged descriptor versions. Runtime JARs and the compile-only API are uploaded separately. A successful empty JAR build is not considered valid.
+Pushes to `main`, pull requests, and manual workflow runs build and validate all EventBridge modules using Java 21.
+
+Automated verification checks:
+
+- Plugin entrypoint classes.
+- Public API classes.
+- Packaged plugin descriptors.
+- Consistent artifact and descriptor versions.
+- Required runtime and developer artifacts.
+
+Runtime plugins and the developer API are distributed separately.
+
+## Local Builds
+
+Run the included Gradle wrapper from the repository root.
+
+Linux / macOS:
+
+```bash
+./gradlew clean build
+```
+
+Windows:
+
+```powershell
+.\gradlew.bat clean build
+```
+
+Compiled artifacts are located in each module's `build/libs/` directory.
+
+To simulate a release build:
+
+```powershell
+.\gradlew.bat clean build "-PeventbridgeVersion=0.2.1"
+python scripts/verify-jars.py 0.2.1
+```
+
+Use the intended release version when validating a build.
 
 ## Versioning
 
-The development default is `0.2.0-SNAPSHOT` (root gradle.properties). A tag `v0.2.0` builds every module and API as `0.2.0`; `v0.2.0-rc.1` makes a prerelease. Use a new version for changes; never overwrite an already distributed version. API contract v1 is not the Maven artifact version. Increment the contract generation only for incompatible interface changes, document migration and test existing add-ons.
+All EventBridge modules and the developer API share a common release version.
 
-## Release setup (Server Leads)
+| Example | Purpose |
+|---|---|
+| `0.2.0-SNAPSHOT` | Development build |
+| `0.2.1-rc.1` | Release candidate |
+| `0.2.1` | Stable release |
 
-1. Transfer the developer kit to `DB-ERRSA/EventBridge-Addons`. Keep both repositories private unless leadership explicitly approves public access. Give approved developers read access to Addons, not necessarily core.
-2. Configure a dedicated authorized publisher account with write access to Addons, using a GitHub classic PAT with `write:packages` and any repository/SSO authorization required by organization policy. Do not use a developer's personal token for permanent automation. In core repository Settings > Secrets and variables > Actions, create variable `EVENTBRIDGE_PUBLISH_USER` and secret `EVENTBRIDGE_PUBLISH_TOKEN`.
-3. Protect main and release tags, and restrict workflow changes to trusted reviewers. Ensure repository Actions can create releases.
-4. Run CI and complete RELEASE-REVIEW.md on ERRSA Test using the matching core/API build. Create the intended version tag only after review. The workflow publishes `com.eventbridge:eventbridge-api:<version>` to the Addons repository package registry, then attaches runtime and API JARs with checksums to the core GitHub Release. No API implementation source is published.
-5. In Addons, set `eventbridgeApiVersion` in gradle.properties to the validated release, and run its build. Existing add-on repositories should deliberately update their pinned dependency after compatibility testing.
+The API contract generation, currently v1, is separate from the Maven artifact version.
 
-If the release fails after package publication, do not overwrite the existing package; check the package and artifact checksums and complete the missing release manually using the verified workflow artifacts. Do not move a release tag or delete an already consumed package to make a rerun succeed.
+Increment the API contract generation only when introducing incompatible interface changes. Document migration requirements and validate existing add-ons before releasing such changes.
 
-## Important packaging checks
+Never overwrite an already distributed release or package version.
 
-The current Velocity module declares SnakeYAML as an implementation dependency but the JAR does not explicitly bundle it. Validate its availability on a clean test proxy. Check runtime dependencies and whether the Java Velocity @Plugin annotation produces a second descriptor or hardcodes an old version; CI validates the final descriptor but source-level review is still required. Test common class duplication, add-on registration, and actual Paper/Velocity behavior on clean servers before production.
+## Release Procedure
 
-API JARs are compile-only dependencies, never server plugins. Install only runtime JARs on the appropriate proxy/backend. Releases do not deploy automatically.
+Only authorized maintainers may publish EventBridge releases.
+
+1. Complete development and review the proposed changes.
+2. Confirm automated builds pass.
+3. Complete the [Release Review](../RELEASE-REVIEW.md).
+4. Validate the intended release on the approved testing environment.
+5. Merge approved changes into `main`.
+6. Create and push the appropriate version tag.
+
+For example:
+
+```powershell
+git switch main
+git pull --ff-only origin main
+git tag -a v0.2.1 -m "EventBridge 0.2.1"
+git push origin v0.2.1
+```
+
+GitHub Actions automatically builds and verifies the release artifacts, publishes the developer API to GitHub Packages, and creates the GitHub Release.
+
+Releases do not automatically deploy to ERRSA servers.
+
+## API Publishing Infrastructure
+
+The public API is distributed through the EventBridge-Addons repository using GitHub Packages.
+
+- Package: `com.eventbridge:eventbridge-api`
+- Registry: `https://maven.pkg.github.com/db-errsa/eventbridge-addons`
+- Developer kit: [EventBridge-Addons](https://github.com/DB-ERRSA/EventBridge-Addons)
+
+The core repository uses the following GitHub Actions configuration:
+
+| Type | Name | Purpose |
+|---|---|---|
+| Repository variable | `EVENTBRIDGE_PUBLISH_USER` | Authorized publishing account |
+| Repository secret | `EVENTBRIDGE_PUBLISH_TOKEN` | GitHub Packages publishing credential |
+
+Use a dedicated authorized publishing account with the required repository access and classic personal access token permissions.
+
+Monitor token expiration and renew credentials before they expire. Never expose publishing credentials to independent add-on projects.
+
+Protect the main branch, release tags, and publishing workflows from unauthorized changes.
+
+## Developer Kit Updates
+
+Following a validated stable release:
+
+1. Update `eventbridgeApiVersion` in the EventBridge-Addons `gradle.properties`.
+2. Confirm its automated build succeeds.
+3. Communicate compatibility changes to affected developers.
+
+Existing independent add-ons should update their pinned API dependency only after compatibility testing.
+
+## Release Failure Recovery
+
+Review the failed GitHub Actions step before making changes.
+
+- Configuration or credential failures may be resolved by correcting settings and rerunning the workflow.
+- Code or build failures require a corrected commit and a new release version or release candidate.
+- If API publishing succeeded but release creation failed, verify the existing package and artifact checksums before completing the missing release.
+
+Do not overwrite distributed packages, move published release tags, or delete consumed versions merely to make a workflow succeed.
+
+## Packaging Requirements
+
+Only runtime plugins belong in server plugin directories.
+
+The `eventbridge-api` artifact is a compile-time developer dependency. The `common` module is an internal library bundled into runtime artifacts.
+
+Validate runtime dependencies, class loading, independent add-on registration, and cross-server compatibility before production deployment.
