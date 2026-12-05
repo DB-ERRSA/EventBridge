@@ -1,13 +1,48 @@
-# Release review
+# Release Review
 
-- [ ] Build workflow succeeds on GitHub Actions (clean Linux runner, Java 21).
-- [ ] Run deployment tests with both Paper and Velocity components.
-- [ ] Confirm whether SnakeYAML is available or must be bundled in the Velocity JAR.
-- [ ] Check shared tag-derived version in all JAR names and packaged plugin descriptors.
-- [ ] Confirm the API is binary-only, compatible with API v1 add-ons, and published to the developer repository registry.
-- [ ] Build and run the starter against the exact release on the test proxy.
-- [ ] Confirm correct list of distributable JARs and meaningful release filenames.
-- [ ] Inspect all configuration for network-specific IDs and secret credentials.
-- [ ] Do not upload `.ai/`, `.idea/`, `.gradle/`, `**/build/`, or nested `eventbridge/.git/`.
-- [ ] Confirm permissions and admin-policy checks on test network.
-- [ ] Decide whether initial release is a prerelease (recommended while versions are SNAPSHOT).
+Complete this checklist before approving an EventBridge release for production deployment.
+
+## Build and Packaging
+
+- [ ] GitHub Actions build succeeds using Java 21.
+- [ ] All required runtime JARs and the developer API are generated.
+- [ ] Automated artifact verification succeeds.
+- [ ] Artifact filenames and packaged plugin descriptors use the intended release version.
+- [ ] Required runtime dependencies are available or correctly bundled.
+- [ ] Internal libraries are not distributed as standalone server plugins.
+
+## Functional Testing
+
+- [ ] Velocity and Paper modules initialize successfully.
+- [ ] Cross-server communication and navigation work correctly.
+- [ ] Existing configuration and persisted event data remain compatible.
+- [ ] Event creation, scheduling, signup, start, stop, and cancellation function correctly.
+- [ ] Administrative permissions and server-access policies are enforced.
+- [ ] Hunger Games and Spleef integrations remain functional.
+- [ ] Website synchronization functions correctly where configured.
+- [ ] Changed functionality has been specifically tested.
+
+## Developer API
+
+- [ ] API compatibility has been reviewed.
+- [ ] Independent add-ons compile against the intended API release.
+- [ ] Add-ons register and operate correctly at runtime.
+- [ ] API contract changes and migration requirements are documented where applicable.
+
+## Security and Repository Review
+
+- [ ] No production credentials, tokens, or private configuration have been committed.
+- [ ] Build caches, IDE files, and temporary development files are excluded.
+- [ ] Changes have received the required approval.
+- [ ] Release documentation is current.
+
+## Publication and Deployment
+
+- [ ] The release version and stable/prerelease designation are appropriate.
+- [ ] The GitHub release workflow succeeds.
+- [ ] Published artifacts and checksums are available.
+- [ ] The matching API package is available through GitHub Packages.
+- [ ] Existing production files and data are backed up before deployment.
+- [ ] Post-deployment verification is completed.
+
+Only authorized staff may approve releases and deploy plugins to production.
