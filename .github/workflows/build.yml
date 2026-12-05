@@ -1,4 +1,4 @@
-name: Build EventBridge
+﻿name: Build EventBridge
 on:
   push:
     branches: [main]
@@ -10,12 +10,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       - name: Read development version
         run: |
           version=$(sed -n 's/^eventbridgeVersion=//p' gradle.properties)
@@ -34,13 +34,14 @@ jobs:
           done
           cp api/build/libs/eventbridge-api-"$BUILD_VERSION".jar dist/api/
           (cd dist/runtime && sha256sum *.jar > SHA256SUMS.txt)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: eventbridge-development-jars
           path: dist/runtime/
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: eventbridge-development-api
           path: dist/api/
           if-no-files-found: error
+
