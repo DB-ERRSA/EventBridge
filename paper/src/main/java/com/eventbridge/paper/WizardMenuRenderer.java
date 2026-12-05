@@ -247,7 +247,7 @@ public final class WizardMenuRenderer {
         inv.setItem(23, infoItem(
                 Material.CLOCK,
                 "§6Start Time",
-                java.util.List.of("§7" + formatStart(session.startEpochMillis))
+                java.util.List.of("§7" + startTimeDisplay(session))
         ));
 
         inv.setItem(24, infoItem(
@@ -281,9 +281,7 @@ public final class WizardMenuRenderer {
         inv.setItem(25, button(Material.OAK_SIGN, "§bCustom Minutes", "TIME_CUSTOM_MINUTES"));
 
 
-        String current = (session == null || session.startEpochMillis <= 0L)
-                ? "(unset)"
-                : formatStart(session.startEpochMillis);
+        String current = startTimeDisplay(session);
 
         inv.setItem(31, infoItem(
                 Material.CLOCK,
