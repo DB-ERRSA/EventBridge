@@ -11,3 +11,24 @@ The example names (`events`, `lobby`, `hunger_games`, `spleef`, `survival`) are 
 Keep any authentication tokens, credentials, and private proxy endpoint details out of public Git repositories.
 
 Review [website sync](WEBSITE-SYNC.md) for the integration-specific settings and security expectations.
+
+## Configuration Ownership
+
+| Area | Location |
+|---|---|
+| Network navigation | Velocity configuration |
+| Server and world policies | Velocity configuration and persisted state |
+| Website synchronization | Velocity configuration |
+| Paper backend settings | Local Paper plugin configuration |
+| Game arenas and runtime settings | Respective game plugin configuration |
+
+## Configuration Changes
+
+- Back up existing configuration and persisted state before making changes.
+- Merge new settings rather than replacing production configuration files.
+- Ensure registered server names and configured world names match the network.
+- Restart the affected component when configuration changes require it.
+- Validate navigation, permissions, and access policies after changes.
+
+See the [Velocity migration guide](../VELOCITY-MIGRATION.md)
+when upgrading a legacy installation.
