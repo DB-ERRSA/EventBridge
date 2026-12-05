@@ -45,4 +45,10 @@ website-sync:
 
 ## Rollback
 
-Restore the backed-up Velocity/Paper jars and config, and remove the two `website-sync` settings. Website continues to accept old bridge snapshots.
+Restore the backed-up Velocity and Paper JARs and configuration
+files as required. Restore the previous website deployment or
+integration configuration if necessary.
+
+If disabling direct synchronization, remove or disable the
+website-sync configuration. Verify that the configured fallback
+snapshot integration continues to function.
