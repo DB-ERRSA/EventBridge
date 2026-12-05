@@ -5,7 +5,6 @@ dependencies {
     implementation(project(":api"))
     implementation("org.yaml:snakeyaml:2.2")
     compileOnly("com.velocitypowered:velocity-api:3.3.0-SNAPSHOT")
-    annotationProcessor("com.velocitypowered:velocity-api:3.3.0-SNAPSHOT")
 
     // Same note as Paper: compileOnly means "don’t bundle"
     compileOnly("com.google.code.gson:gson:2.11.0")
