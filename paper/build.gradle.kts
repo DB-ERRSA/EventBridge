@@ -19,3 +19,12 @@ tasks.named<Jar>("jar") {
     archiveBaseName.set("eventbridge-paper")
 }
 
+
+
+// Keep the packaged descriptor aligned with the release version.
+tasks.processResources {
+    inputs.property("pluginVersion", project.version.toString())
+    filesMatching("plugin.yml") {
+        expand("pluginVersion" to project.version.toString())
+    }
+}

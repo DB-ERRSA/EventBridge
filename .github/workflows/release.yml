@@ -1,8 +1,7 @@
 name: Release EventBridge
 on:
   push:
-    tags:
-      - 'v*'
+    tags: ['v*']
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,42 +10,59 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate release tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF_TYPE" != tag || ! "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ || "$GITHUB_REF_NAME" == *-SNAPSHOT ]]; then
+            echo 'Run on a version tag such as v0.2.0 or v0.2.0-rc.1' >&2; exit 1
+          fi
+          echo "RELEASE_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
-      - name: Build all deployable modules
-        run: bash ./gradlew --no-daemon :paper:jar :velocity:jar :hungergames-paper:jar :spleef-paper:jar
-      - name: Collect deployable JARs and checksums
-        shell: bash
+      - name: Build and test all modules
+        run: bash ./gradlew --no-daemon clean build -PeventbridgeVersion="$RELEASE_VERSION"
+      - name: Verify actual plugin and API classes
+        run: python3 scripts/verify-jars.py "$RELEASE_VERSION"
+      - name: Collect runtime JARs and separate API
         run: |
-          set -euo pipefail
-          mkdir -p dist
+          mkdir -p dist/runtime dist/api
           for module in paper velocity hungergames-paper spleef-paper; do
-            files=("$module"/build/libs/*.jar)
-            if [[ ${#files[@]} -eq 0 || ! -f ${files[0]} ]]; then
-              echo "No JAR found for $module" >&2; exit 1
-            fi
-            for f in "${files[@]}"; do
-              [[ "$f" == *-sources.jar || "$f" == *-javadoc.jar ]] && continue
-              cp "$f" dist/
-            done
+            case "$module" in paper|velocity) base="eventbridge-$module" ;; *) base="$module" ;; esac
+            cp "$module"/build/libs/"$base"-"$RELEASE_VERSION".jar dist/runtime/
           done
-          (cd dist && sha256sum *.jar > SHA256SUMS.txt)
+          cp api/build/libs/eventbridge-api-"$RELEASE_VERSION".jar dist/api/
+          (cd dist/runtime && sha256sum *.jar > SHA256SUMS.txt)
+          (cd dist/api && sha256sum *.jar > API-SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:
           name: eventbridge-release-jars
-          path: dist/
+          path: dist/runtime/
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eventbridge-release-api
+          path: dist/api/
+          if-no-files-found: error
+      - name: Publish binary API to the Addons package registry
+        env:
+          EVENTBRIDGE_PUBLISH_USER: ${{ vars.EVENTBRIDGE_PUBLISH_USER }}
+          EVENTBRIDGE_PUBLISH_TOKEN: ${{ secrets.EVENTBRIDGE_PUBLISH_TOKEN }}
+        run: |
+          set -euo pipefail
+          : "${EVENTBRIDGE_PUBLISH_USER:?Configure the publisher username variable}"
+          : "${EVENTBRIDGE_PUBLISH_TOKEN:?Configure the publisher token secret}"
+          bash ./gradlew --no-daemon :api:publishEventbridgeApiPublicationToAddonPackagesRepository -PeventbridgeVersion="$RELEASE_VERSION"
       - name: Publish tagged release
-        if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          tag="${GITHUB_REF_NAME}"
+          tag="$GITHUB_REF_NAME"
           extra=()
           if [[ "$tag" == *-* ]]; then extra+=(--prerelease); fi
-          gh release create "$tag" dist/* --title "EventBridge $tag" --generate-notes "${extra[@]}"
+          gh release create "$tag" dist/runtime/* dist/api/* --title "EventBridge $tag" --generate-notes --verify-tag "${extra[@]}"

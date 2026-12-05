@@ -26,3 +26,12 @@ tasks.named<Jar>("jar") {
 }
 
 
+
+
+// Keep the packaged descriptor aligned with the release version.
+tasks.processResources {
+    inputs.property("pluginVersion", project.version.toString())
+    filesMatching("velocity-plugin.json") {
+        expand("pluginVersion" to project.version.toString())
+    }
+}

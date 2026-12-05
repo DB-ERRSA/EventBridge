@@ -4,7 +4,7 @@ plugins {
 
 allprojects {
     group = "com.eventbridge"
-    version = "0.2.0-SNAPSHOT"
+    version = providers.gradleProperty("eventbridgeVersion").get()
 
     repositories {
         mavenCentral()
