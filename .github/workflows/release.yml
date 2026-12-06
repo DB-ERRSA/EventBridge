@@ -47,16 +47,7 @@ jobs:
           name: eventbridge-release-api
           path: dist/api/
           if-no-files-found: error
-      - name: Publish binary API to the Addons package registry
-        env:
-          EVENTBRIDGE_PUBLISH_USER: ${{ vars.EVENTBRIDGE_PUBLISH_USER }}
-          EVENTBRIDGE_PUBLISH_TOKEN: ${{ secrets.EVENTBRIDGE_PUBLISH_TOKEN }}
-        run: |
-          set -euo pipefail
-          : "${EVENTBRIDGE_PUBLISH_USER:?Configure the publisher username variable}"
-          : "${EVENTBRIDGE_PUBLISH_TOKEN:?Configure the publisher token secret}"
-          bash ./gradlew --no-daemon :api:publishEventbridgeApiPublicationToAddonPackagesRepository -PeventbridgeVersion="$RELEASE_VERSION"
-      - name: Publish tagged release
+           - name: Publish tagged release
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
