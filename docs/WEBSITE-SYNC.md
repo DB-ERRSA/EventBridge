@@ -3,7 +3,7 @@
 This replaces manual edits to the website's Worlds and Events/Mailbox pages.
 The old ERRSAEventWebBridge Paper snapshot is still a fallback; keep it during migration.
 
-## Deployment (private admin instructions)
+## Deployment 
 
 1. Back up the live Velocity `plugins/eventbridge/` directory and your Handbook Render environment.
 2. Deploy the **rebuilt** `eventbridge-velocity` JAR to Velocity and the **rebuilt** `eventbridge-paper` JAR to each Paper backend. Stop the servers during deployment. Existing HungerGames/Spleef Paper add-ons do not need source access.
