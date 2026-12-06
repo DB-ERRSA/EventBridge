@@ -30,5 +30,3 @@ Review [website sync](WEBSITE-SYNC.md) for the integration-specific settings and
 - Restart the affected component when configuration changes require it.
 - Validate navigation, permissions, and access policies after changes.
 
-See the [Velocity migration guide](../VELOCITY-MIGRATION.md)
-when upgrading a legacy installation.
