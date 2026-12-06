@@ -77,9 +77,21 @@ git tag -a v0.2.1 -m "EventBridge 0.2.1"
 git push origin v0.2.1
 ```
 
-GitHub Actions automatically builds and verifies the release artifacts, publishes the developer API to GitHub Packages, and creates the GitHub Release.
+## API Distribution
 
-Releases do not automatically deploy to ERRSA servers.
+The EventBridge API is distributed alongside the runtime plugins through GitHub Releases.
+
+- Artifact: `eventbridge-api-<version>.jar`
+- [EventBridge Releases](https://github.com/DB-ERRSA/EventBridge/releases)
+- [Developer Kit](https://github.com/DB-ERRSA/EventBridge-Addons)
+
+The developer kit automatically resolves the pinned API version directly from GitHub Releases during compilation.
+
+No personal access tokens, external package registries, or manually downloaded API JARs are required.
+
+GitHub Actions uses its automatically managed workflow authorization to publish releases.
+
+Protect the main branch, release tags, and publishing workflows from unauthorized changes.
 
 ## API Publishing Infrastructure
 
@@ -116,11 +128,11 @@ Existing independent add-ons should update their pinned API dependency only afte
 
 Review the failed GitHub Actions step before making changes.
 
-- Configuration or credential failures may be resolved by correcting settings and rerunning the workflow.
+- Workflow configuration failures may be resolved by correcting the configuration and rerunning the workflow where appropriate.
 - Code or build failures require a corrected commit and a new release version or release candidate.
-- If API publishing succeeded but release creation failed, verify the existing package and artifact checksums before completing the missing release.
+- If release publication fails, inspect the existing release and verify the generated artifacts before attempting recovery.
 
-Do not overwrite distributed packages, move published release tags, or delete consumed versions merely to make a workflow succeed.
+Do not overwrite distributed artifacts or move published release tags.
 
 ## Packaging Requirements
 
