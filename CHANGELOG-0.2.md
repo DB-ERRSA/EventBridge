@@ -27,3 +27,13 @@
 - Corrected Velocity plugin descriptor versioning during release builds.
 - Fixed relative start-time displays in the event creation wizard and confirmation menu.
 - Published the stable v0.2.0 release and matching developer API.
+
+## Distribution Simplification — v0.2.1
+
+- Consolidated runtime plugin and API distribution through GitHub Releases.
+- Removed the dependency on GitHub Packages.
+- Eliminated manually managed publishing and developer access tokens.
+- Enabled automatic, unauthenticated API dependency resolution.
+- Simplified developer build workflows.
+- Removed obsolete migration documentation.
+- No changes to Minecraft gameplay or runtime functionality.
