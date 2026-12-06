@@ -1,4 +1,4 @@
-﻿name: Release EventBridge
+name: Release EventBridge
 on:
   push:
     tags: ['v*']
@@ -47,7 +47,7 @@ jobs:
           name: eventbridge-release-api
           path: dist/api/
           if-no-files-found: error
-           - name: Publish tagged release
+      - name: Publish tagged release
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
