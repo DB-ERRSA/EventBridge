@@ -41,7 +41,9 @@ Complete this checklist before approving an EventBridge release for production d
 - [ ] The release version and stable/prerelease designation are appropriate.
 - [ ] The GitHub release workflow succeeds.
 - [ ] Published artifacts and checksums are available.
-- [ ] The matching API package is available through GitHub Packages.
+- [ ] The matching API JAR is available through GitHub Releases.
+- [ ] The API can be downloaded without authentication.
+- [ ] The developer kit compiles against the published API.
 - [ ] Existing production files and data are backed up before deployment.
 - [ ] Post-deployment verification is completed.
 
